@@ -36,7 +36,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p site/tsconfig.json",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "build:test": "rm -rf .test-build && tsc -p tsconfig.test.json",
-    "test": "npm run build:test && node --test .test-build",
+    "test": "npm run build:test && node --test \".test-build/**/*.test.js\"",
     "check": "npm run typecheck && npm test && npm run build",
     "changeset": "changeset",
     "version": "changeset version",
