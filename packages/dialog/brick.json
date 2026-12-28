@@ -1,0 +1,24 @@
+{
+  "name": "dialog",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/dialog",
+  "spec": "1.x",
+  "when_to_use": "Confirmations, short forms, and modal details that need native browser focus trapping, Escape handling, and a backdrop.",
+  "failure_modes": [
+    "missing or empty title, non-string children or footer, empty closeLabel, or non-boolean open throws TypeError",
+    "invalid HTML id throws TypeError",
+    "unknown size throws RangeError"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "badge",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/badge",
+  "spec": "1.x",
+  "when_to_use": "Tables, lists, and cards that need a compact status or category label with semantic tones.",
+  "failure_modes": [
+    "missing or empty label throws TypeError",
+    "unknown tone throws RangeError"
+  ]
+}

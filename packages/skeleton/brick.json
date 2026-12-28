@@ -1,0 +1,23 @@
+{
+  "name": "skeleton",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/skeleton",
+  "spec": "1.x",
+  "when_to_use": "Loading placeholders for text, blocks, and circles that keep layout stable while content loads.",
+  "failure_modes": [
+    "unknown variant or lines outside 1-10 throws RangeError",
+    "invalid width or height CSS length throws TypeError"
+  ]
+}

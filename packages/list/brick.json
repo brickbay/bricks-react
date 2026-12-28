@@ -1,0 +1,24 @@
+{
+  "name": "list",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/list",
+  "spec": "1.x",
+  "when_to_use": "Rendering a simple bulleted or numbered list of short escaped strings with an empty state.",
+  "failure_modes": [
+    "non-array items throws TypeError",
+    "items other than strings or numbers throw TypeError",
+    "non-string empty text throws TypeError"
+  ]
+}

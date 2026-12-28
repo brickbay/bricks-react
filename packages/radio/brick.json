@@ -1,0 +1,24 @@
+{
+  "name": "radio",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/radio",
+  "spec": "1.x",
+  "when_to_use": "Mutually exclusive form options that need labelled radio inputs with group name, checked, required, disabled, and error-state ARIA wiring.",
+  "failure_modes": [
+    "missing or empty name or label throws TypeError",
+    "invalid HTML id throws TypeError",
+    "non-string describedBy throws TypeError"
+  ]
+}

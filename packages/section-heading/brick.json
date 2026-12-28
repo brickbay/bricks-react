@@ -1,0 +1,24 @@
+{
+  "name": "section-heading",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/section-heading",
+  "spec": "1.x",
+  "when_to_use": "Panel and page sections that need a heading at level 2-4 with an optional eyebrow, description, anchor id, and action buttons.",
+  "failure_modes": [
+    "missing or empty title throws TypeError",
+    "level outside 2-4 throws RangeError",
+    "invalid HTML id or non-string eyebrow, description, or actions throws TypeError"
+  ]
+}

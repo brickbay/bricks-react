@@ -1,0 +1,23 @@
+{
+  "name": "spinner",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/spinner",
+  "spec": "1.x",
+  "when_to_use": "Short indeterminate loading states that need a sized spinner, decorative by default with an optional screen-reader status label.",
+  "failure_modes": [
+    "unknown size throws RangeError",
+    "empty or non-string label throws TypeError"
+  ]
+}

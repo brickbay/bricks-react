@@ -1,0 +1,24 @@
+{
+  "name": "switch",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/switch",
+  "spec": "1.x",
+  "when_to_use": "On/off settings that need a labelled, keyboard-accessible switch with a styled track and disabled, required, and error-state wiring.",
+  "failure_modes": [
+    "missing or empty label throws TypeError",
+    "invalid HTML id throws TypeError",
+    "non-string describedBy throws TypeError"
+  ]
+}

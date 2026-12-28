@@ -1,0 +1,25 @@
+{
+  "name": "field",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/field",
+  "spec": "1.x",
+  "when_to_use": "Wiring a form control with its label, hint, error text, required mark, and aria-describedby/aria-invalid attributes.",
+  "failure_modes": [
+    "invalid HTML id throws TypeError",
+    "missing or empty label throws TypeError",
+    "control that is not a function, or that does not return a string, throws TypeError",
+    "non-string hint or error throws TypeError"
+  ]
+}

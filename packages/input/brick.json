@@ -1,0 +1,23 @@
+{
+  "name": "input",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/input",
+  "spec": "1.x",
+  "when_to_use": "Single-line text entry with aria-describedby/aria-invalid wiring, invalid and disabled states, and escaped values.",
+  "failure_modes": [
+    "invalid HTML id throws TypeError",
+    "non-string describedBy throws TypeError"
+  ]
+}

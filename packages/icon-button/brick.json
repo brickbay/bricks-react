@@ -1,0 +1,25 @@
+{
+  "name": "icon-button",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/icon-button",
+  "spec": "1.x",
+  "when_to_use": "Compact icon-only actions (toolbar, menu, close, search) that need an accessible name, variants, sizes, and disabled or loading states.",
+  "failure_modes": [
+    "missing or empty label throws TypeError",
+    "empty icon throws TypeError and an unknown icon name throws RangeError",
+    "unknown variant, size, or type throws RangeError",
+    "non-boolean pressed throws TypeError"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "page-intro",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/page-intro",
+  "spec": "1.x",
+  "when_to_use": "Top of a page that needs a single h1, a short description, and optional action buttons.",
+  "failure_modes": [
+    "missing or empty title throws TypeError",
+    "non-string description or actions throws TypeError"
+  ]
+}

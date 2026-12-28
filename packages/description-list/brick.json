@@ -1,0 +1,23 @@
+{
+  "name": "description-list",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/description-list",
+  "spec": "1.x",
+  "when_to_use": "Detail views and settings summaries that present term/description pairs as an accessible definition list.",
+  "failure_modes": [
+    "empty or non-array items throws TypeError",
+    "an item with an empty term or non-string description throws TypeError"
+  ]
+}

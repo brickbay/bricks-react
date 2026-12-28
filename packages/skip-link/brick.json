@@ -1,0 +1,23 @@
+{
+  "name": "skip-link",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/skip-link",
+  "spec": "1.x",
+  "when_to_use": "Pages with repeated navigation that need a keyboard skip-to-content link revealed on focus.",
+  "failure_modes": [
+    "target not matching an id selector throws TypeError",
+    "empty label throws TypeError"
+  ]
+}

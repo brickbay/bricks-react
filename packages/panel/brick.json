@@ -1,0 +1,25 @@
+{
+  "name": "panel",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/panel",
+  "spec": "1.x",
+  "when_to_use": "Grouping related content into a bordered surface with an optional accessible heading and footer actions.",
+  "failure_modes": [
+    "missing or non-string children throws TypeError",
+    "blank or non-string title throws TypeError",
+    "non-string footer throws TypeError",
+    "invalid id throws TypeError"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "progress",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/progress",
+  "spec": "1.x",
+  "when_to_use": "Showing completion of a known task or an indeterminate loading state with an accessible native progressbar.",
+  "failure_modes": [
+    "missing or empty label throws TypeError",
+    "non-positive or non-numeric max throws RangeError",
+    "missing or non-numeric value without indeterminate throws TypeError"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "empty-state",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/empty-state",
+  "spec": "1.x",
+  "when_to_use": "Empty lists, search results, and first-run screens that need a clear placeholder with icon, explanation, and action buttons.",
+  "failure_modes": [
+    "missing or empty title throws TypeError",
+    "non-string description or actions throws TypeError",
+    "unknown iconName throws RangeError"
+  ]
+}

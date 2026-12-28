@@ -1,0 +1,24 @@
+{
+  "name": "textarea",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/textarea",
+  "spec": "1.x",
+  "when_to_use": "Multi-line text entry with aria-describedby/aria-invalid wiring and escaped content.",
+  "failure_modes": [
+    "invalid HTML id throws TypeError",
+    "non-positive or non-integer rows throws RangeError",
+    "non-string describedBy throws TypeError"
+  ]
+}

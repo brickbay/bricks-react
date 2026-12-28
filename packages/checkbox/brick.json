@@ -1,0 +1,24 @@
+{
+  "name": "checkbox",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/checkbox",
+  "spec": "1.x",
+  "when_to_use": "A single boolean opt-in with its own label, checked, required, disabled, and error-state ARIA wiring.",
+  "failure_modes": [
+    "invalid HTML id throws TypeError",
+    "missing or empty label throws TypeError",
+    "non-string describedBy throws TypeError"
+  ]
+}

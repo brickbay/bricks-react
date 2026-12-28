@@ -1,0 +1,22 @@
+{
+  "name": "divider",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/divider",
+  "spec": "1.x",
+  "when_to_use": "Separating content sections or labelling alternatives between groups, with a plain rule or a labelled semantic separator.",
+  "failure_modes": [
+    "empty or non-string label throws TypeError"
+  ]
+}

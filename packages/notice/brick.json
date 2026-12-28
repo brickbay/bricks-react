@@ -1,0 +1,24 @@
+{
+  "name": "notice",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/notice",
+  "spec": "1.x",
+  "when_to_use": "Inline status or alert regions that announce a message with a semantic tone and icon.",
+  "failure_modes": [
+    "missing or non-string children throws TypeError",
+    "blank or non-string title throws TypeError",
+    "unknown tone throws RangeError"
+  ]
+}

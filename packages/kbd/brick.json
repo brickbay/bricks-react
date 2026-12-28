@@ -1,0 +1,23 @@
+{
+  "name": "kbd",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/kbd",
+  "spec": "1.x",
+  "when_to_use": "Menus, help panels, and command palettes that show keyboard shortcuts as styled key caps.",
+  "failure_modes": [
+    "empty keys array, empty string, or empty combo segment throws TypeError",
+    "non-string key items throw TypeError"
+  ]
+}

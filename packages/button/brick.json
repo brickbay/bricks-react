@@ -1,0 +1,23 @@
+{
+  "name": "button",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/button",
+  "spec": "1.x",
+  "when_to_use": "Pages that need a button component with variants, sizes, disabled and loading states, and escaped labels.",
+  "failure_modes": [
+    "missing or empty label throws TypeError",
+    "unknown variant, size, or type throws RangeError"
+  ]
+}

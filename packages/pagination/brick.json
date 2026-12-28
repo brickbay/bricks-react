@@ -1,0 +1,24 @@
+{
+  "name": "pagination",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/pagination",
+  "spec": "1.x",
+  "when_to_use": "Long lists and tables that split across pages and need an accessible windowed page navigator with links or data-page buttons.",
+  "failure_modes": [
+    "non-integer or out-of-range current, total, or siblingCount throws RangeError",
+    "non-function hrefFor or empty ariaLabel throws TypeError",
+    "hrefFor returning an empty string or script URL throws TypeError"
+  ]
+}

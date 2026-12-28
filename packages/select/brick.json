@@ -1,0 +1,24 @@
+{
+  "name": "select",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/select",
+  "spec": "1.x",
+  "when_to_use": "Choosing one option from a short list with a placeholder, disabled options, and aria-describedby/aria-invalid wiring.",
+  "failure_modes": [
+    "invalid HTML id throws TypeError",
+    "empty or malformed options throws TypeError",
+    "non-string placeholder or describedBy throws TypeError"
+  ]
+}

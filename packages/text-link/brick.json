@@ -1,0 +1,24 @@
+{
+  "name": "text-link",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/text-link",
+  "spec": "1.x",
+  "when_to_use": "Inline navigation links with safe href validation, external-link attributes, current-page aria-current, and a subtle variant.",
+  "failure_modes": [
+    "empty href or script URLs (javascript:, vbscript:) throw TypeError",
+    "control characters in href throw TypeError",
+    "unknown variant throws RangeError; non-string children throw TypeError"
+  ]
+}

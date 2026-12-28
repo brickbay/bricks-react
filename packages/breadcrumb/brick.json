@@ -1,0 +1,24 @@
+{
+  "name": "breadcrumb",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/breadcrumb",
+  "spec": "1.x",
+  "when_to_use": "Nested pages that need an accessible breadcrumb trail with linked ancestors and an aria-current last item.",
+  "failure_modes": [
+    "empty or non-array items throws TypeError",
+    "an item with an empty label or a script URL href throws TypeError",
+    "empty ariaLabel throws TypeError"
+  ]
+}

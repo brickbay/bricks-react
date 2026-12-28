@@ -1,0 +1,23 @@
+{
+  "name": "toast",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/toast",
+  "spec": "1.x",
+  "when_to_use": "Non-blocking action feedback (saved, copied, failed) with tones, role=status/alert, and a dismiss button hook.",
+  "failure_modes": [
+    "unknown tone throws RangeError",
+    "non-string children, empty title or dismissLabel, invalid id, or non-boolean dismissible throws TypeError"
+  ]
+}
