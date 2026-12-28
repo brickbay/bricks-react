@@ -24,6 +24,11 @@ jobs:
         with:
           repository: brickbay/bricks-js
           path: bricks-js
+      - name: Check out bricks-css sibling for site tests
+        uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-css
+          path: bricks-css
       - uses: actions/setup-node@v4
         with:
           node-version: 24
