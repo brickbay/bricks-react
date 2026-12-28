@@ -1,5 +1,13 @@
 # bricks-react
 
+<img src="assets/logo.svg" width="72" height="72" alt="Brickbay">
+
+[![CI](https://github.com/brickbay/bricks-react/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brickbay/bricks-react/actions/workflows/ci.yml)
+![bricks count](assets/badge-bricks.svg)
+![typescript](assets/badge-typescript.svg)
+![distribution](assets/badge-esm.svg)
+![node version](assets/badge-node.svg)
+
 Native React copy-in components with the same names, `.bb-*` classes, ids, roles,
 ARIA attributes, and option names as the `bricks-html` bricks, with behavior delegated
 to hooks over the dependency-free [`bricks-js`](../bricks-js) bricks. Styles come from
@@ -228,7 +236,7 @@ Publishing uses npm trusted publishing (OIDC, no long-lived token): configure th
 `release.yml` workflow as its trusted publisher (or add an `NPM_TOKEN` secret and set
 `NODE_AUTH_TOKEN` on the publish step). `exports` maps `.` to the barrel `index.ts`,
 `./hooks` to `hooks/index.ts`, and `./<brick>` to `packages/<brick>/index.ts`; `files`
-ships `dist`, `packages`, `hooks`, `icons`, and `README.md`.
+ships `dist`, `packages`, `hooks`, `icons`, `assets`, and `README.md`.
 
 ## Layout
 

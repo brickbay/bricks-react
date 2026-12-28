@@ -27,6 +27,7 @@
     "packages",
     "hooks",
     "icons",
+    "assets",
     "README.md"
   ],
   "publishConfig": {
