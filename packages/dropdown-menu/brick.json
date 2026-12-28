@@ -1,0 +1,23 @@
+{
+  "name": "dropdown-menu",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/dropdown-menu",
+  "spec": "1.x",
+  "when_to_use": "Row and toolbar action menus with a trigger button, roving focus, keyboard navigation, disabled and danger items, separators, and outside-click dismissal.",
+  "failure_modes": [
+    "invalid HTML id, empty trigger, empty items, duplicate or invalid item ids, or empty labels throw TypeError",
+    "unknown align throws RangeError"
+  ]
+}

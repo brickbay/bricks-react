@@ -1,0 +1,23 @@
+{
+  "name": "drawer",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/drawer",
+  "spec": "1.x",
+  "when_to_use": "Edge panels for filters, carts, and navigation that slide in from a screen edge using a native modal dialog with focus trapping and Escape handling.",
+  "failure_modes": [
+    "invalid HTML id, missing or empty title, empty closeLabel, non-boolean open, or invalid side throws TypeError",
+    "unknown side throws RangeError"
+  ]
+}

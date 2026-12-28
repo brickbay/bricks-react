@@ -1,0 +1,24 @@
+{
+  "name": "tabs",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/tabs",
+  "spec": "1.x",
+  "when_to_use": "Tabbed panels that switch content in place with automatic or manual activation, horizontal or vertical orientation, and Arrow/Home/End keyboard support.",
+  "failure_modes": [
+    "empty items, duplicate or invalid item ids, or empty labels throw TypeError",
+    "unknown activation or orientation throws RangeError",
+    "an unknown or disabled selected id throws RangeError"
+  ]
+}

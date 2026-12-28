@@ -1,0 +1,23 @@
+{
+  "name": "tooltip",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/tooltip",
+  "spec": "1.x",
+  "when_to_use": "Short helper text that appears on hover or keyboard focus for icon buttons, abbreviations, and truncated labels, wired with aria-describedby.",
+  "failure_modes": [
+    "invalid HTML id or empty label throws TypeError",
+    "unknown side throws RangeError"
+  ]
+}

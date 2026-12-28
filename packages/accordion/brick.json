@@ -1,0 +1,24 @@
+{
+  "name": "accordion",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/accordion",
+  "spec": "1.x",
+  "when_to_use": "FAQ sections and expandable settings groups that need an accessible accordion with single or multiple open panels, collapsible control, and Arrow/Home/End keyboard navigation.",
+  "failure_modes": [
+    "empty items, duplicate or invalid item ids, or empty labels throw TypeError",
+    "an open entry referencing an unknown item id throws RangeError",
+    "unknown multiple/collapsible values behave as booleans; invalid types throw TypeError"
+  ]
+}

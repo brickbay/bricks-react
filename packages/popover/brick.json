@@ -1,0 +1,23 @@
+{
+  "name": "popover",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/popover",
+  "spec": "1.x",
+  "when_to_use": "Anchored interactive content such as filters, inline forms, or details toggled from a trigger button with Escape and outside-click dismissal.",
+  "failure_modes": [
+    "invalid HTML id or empty trigger throws TypeError",
+    "unknown side or align throws RangeError"
+  ]
+}

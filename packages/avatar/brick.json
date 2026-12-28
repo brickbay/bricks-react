@@ -1,0 +1,24 @@
+{
+  "name": "avatar",
+  "type": "brick",
+  "language": "ts",
+  "kind": "copy-in",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "github.com/brickbay/bricks-react",
+  "package": "packages/avatar",
+  "spec": "1.x",
+  "when_to_use": "User and team avatars that need an image with required alt text, initials fallback when no image is available, sizes, and a presence status dot.",
+  "failure_modes": [
+    "src without alt throws TypeError",
+    "missing both name and alt throws TypeError",
+    "unknown size or status throws RangeError"
+  ]
+}
