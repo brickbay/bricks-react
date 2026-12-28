@@ -9,11 +9,15 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
+  packages: write
   id-token: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out bricks-react
         uses: actions/checkout@v4
@@ -32,8 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
-      - name: Ensure npm supports trusted publishing
+          registry-url: https://npm.pkg.github.com
+      - name: Ensure latest npm
         run: npm install -g npm@latest
       - name: Build bricks-js sibling packages
         working-directory: bricks-js
@@ -46,7 +50,7 @@ jobs:
       - name: Typecheck, test, build
         working-directory: bricks-react
         run: npm run check
-      - name: Create release PR or publish to npm
+      - name: Create release PR or publish to GitHub Packages
         uses: changesets/action@v1
         with:
           cwd: bricks-react
@@ -54,6 +58,3 @@ jobs:
           publish: npm run release
           commit: "chore: release"
           title: "chore: release"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"

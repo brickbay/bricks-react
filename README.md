@@ -229,12 +229,20 @@ is the single published npm package `@brickbay/bricks-react` (public access).
 2. On push to `main`, `.github/workflows/release.yml` checks out `bricks-js` as a sibling
    directory, runs `npm run check`, and lets `changesets/action` open or update a release PR.
 3. Merging the release PR runs `npm run release` (`build` then `changeset publish`),
-   publishing `@brickbay/bricks-react` to npm with provenance.
+   publishing `@brickbay/bricks-react` to GitHub Packages.
 
-Publishing uses npm trusted publishing (OIDC, no long-lived token): configure the
-`@brickbay/bricks-react` package on npmjs.com with the `brickbay/bricks-react` repo and
-`release.yml` workflow as its trusted publisher (or add an `NPM_TOKEN` secret and set
-`NODE_AUTH_TOKEN` on the publish step). `exports` maps `.` to the barrel `index.ts`,
+While npmjs.com publishing is pending, packages publish to GitHub Packages
+(`publishConfig.registry: https://npm.pkg.github.com`), authenticated with the workflow's
+`GITHUB_TOKEN` (`packages: write`). Consumers install with an `.npmrc`:
+
+```text
+@brickbay:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+To switch to npmjs.com later, remove `registry` from `publishConfig`, point
+`release.yml` back at `https://registry.npmjs.org`, restore provenance, and configure
+trusted publishing. `exports` maps `.` to the barrel `index.ts`,
 `./hooks` to `hooks/index.ts`, and `./<brick>` to `packages/<brick>/index.ts`; `files`
 ships `dist`, `packages`, `hooks`, `icons`, `assets`, and `README.md`.
 
