@@ -30,6 +30,11 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Ensure npm supports trusted publishing
         run: npm install -g npm@latest
+      - name: Build bricks-js sibling packages
+        working-directory: bricks-js
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
       - name: Install dependencies
         working-directory: bricks-react
         run: npm install --no-audit --no-fund

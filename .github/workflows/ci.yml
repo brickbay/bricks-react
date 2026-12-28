@@ -24,6 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Build bricks-js sibling packages
+        working-directory: bricks-js
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
       - name: Install dependencies
         working-directory: bricks-react
         run: npm install --no-audit --no-fund

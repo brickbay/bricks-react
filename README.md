@@ -131,6 +131,10 @@ For local development in this repo the `@brickbay/bricks-js-*` packages are link
 "@brickbay/bricks-js-tabs": "file:../bricks-js/packages/tabs"
 ```
 
+Those linked packages export compiled files from `dist/`, so run `npm install && npm run build`
+in the `../bricks-js` checkout before typechecking or building this repo (the CI, Release,
+and Pages workflows do this automatically).
+
 The hooks import the packages by bare specifier, so copying a component into an app
 only requires installing the matching `@brickbay/bricks-js-*` packages from npm.
 
