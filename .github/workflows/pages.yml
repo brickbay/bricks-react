@@ -1,0 +1,68 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - "packages/**"
+      - "hooks/**"
+      - "icons/**"
+      - "assets/**"
+      - ".github/workflows/pages.yml"
+      - "Makefile"
+      - "package.json"
+      - "tsconfig*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out bricks-react
+        uses: actions/checkout@v4
+        with:
+          path: bricks-react
+      - name: Check out bricks-js sibling for local dev links
+        uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-js
+          path: bricks-js
+      - name: Check out bricks-css sibling for site styles
+        uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-css
+          path: bricks-css
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        working-directory: bricks-react
+        run: npm install --no-audit --no-fund
+      - name: Build site
+        working-directory: bricks-react
+        run: npm run build:site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: bricks-react/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
