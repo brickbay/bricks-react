@@ -1,0 +1,97 @@
+{
+  "name": "@brickbay/bricks-react",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React copy-in components with the bricks markup, .bb-* classes, and ARIA, wired to hooks over bricks-js behavior bricks.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.js",
+      "default": "./dist/hooks/index.js"
+    },
+    "./*": {
+      "types": "./dist/packages/*/index.d.ts",
+      "import": "./dist/packages/*/index.js",
+      "default": "./dist/packages/*/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "packages",
+    "hooks",
+    "icons",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "build:test": "rm -rf .test-build && tsc -p tsconfig.test.json",
+    "test": "npm run build:test && node --test .test-build",
+    "check": "npm run typecheck && npm test && npm run build",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "peerDependencies": {
+    "@brickbay/bricks-js-accordion": "^0.1.0",
+    "@brickbay/bricks-js-announcer": "^0.1.0",
+    "@brickbay/bricks-js-dom": "^0.1.0",
+    "@brickbay/bricks-js-event-emitter": "^0.1.0",
+    "@brickbay/bricks-js-fetch": "^0.1.0",
+    "@brickbay/bricks-js-focus-trap": "^0.1.0",
+    "@brickbay/bricks-js-form-state": "^0.1.0",
+    "@brickbay/bricks-js-hash-router": "^0.1.0",
+    "@brickbay/bricks-js-menu": "^0.1.0",
+    "@brickbay/bricks-js-overlay": "^0.1.0",
+    "@brickbay/bricks-js-pwa": "^0.1.0",
+    "@brickbay/bricks-js-shortcuts": "^0.1.0",
+    "@brickbay/bricks-js-storage": "^0.1.0",
+    "@brickbay/bricks-js-store": "^0.1.0",
+    "@brickbay/bricks-js-tabs": "^0.1.0",
+    "@brickbay/bricks-js-theme": "^0.1.0",
+    "@brickbay/bricks-js-validation": "^0.1.0",
+    "@brickbay/bricks-js-websocket": "^0.1.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@brickbay/bricks-js-accordion": "file:../bricks-js/packages/accordion",
+    "@brickbay/bricks-js-announcer": "file:../bricks-js/packages/announcer",
+    "@brickbay/bricks-js-dom": "file:../bricks-js/packages/dom",
+    "@brickbay/bricks-js-event-emitter": "file:../bricks-js/packages/event-emitter",
+    "@brickbay/bricks-js-fetch": "file:../bricks-js/packages/fetch",
+    "@brickbay/bricks-js-focus-trap": "file:../bricks-js/packages/focus-trap",
+    "@brickbay/bricks-js-form-state": "file:../bricks-js/packages/form-state",
+    "@brickbay/bricks-js-hash-router": "file:../bricks-js/packages/hash-router",
+    "@brickbay/bricks-js-menu": "file:../bricks-js/packages/menu",
+    "@brickbay/bricks-js-overlay": "file:../bricks-js/packages/overlay",
+    "@brickbay/bricks-js-pwa": "file:../bricks-js/packages/pwa",
+    "@brickbay/bricks-js-shortcuts": "file:../bricks-js/packages/shortcuts",
+    "@brickbay/bricks-js-storage": "file:../bricks-js/packages/storage",
+    "@brickbay/bricks-js-store": "file:../bricks-js/packages/store",
+    "@brickbay/bricks-js-tabs": "file:../bricks-js/packages/tabs",
+    "@brickbay/bricks-js-theme": "file:../bricks-js/packages/theme",
+    "@brickbay/bricks-js-validation": "file:../bricks-js/packages/validation",
+    "@brickbay/bricks-js-websocket": "file:../bricks-js/packages/websocket",
+    "@changesets/cli": "^3.2.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "jsdom": "^25.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.0"
+  }
+}

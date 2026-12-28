@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="20" viewBox="0 0 78 20" role="img" aria-label="node 22+">
+  <rect width="78" height="20" rx="3" fill="#555"/>
+  <path d="M34 0h41a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H34z" fill="#3c873a"/>
+  <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="17" y="14">node</text>
+    <text x="56" y="14">22+</text>
+  </g>
+</svg>
