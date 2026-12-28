@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bricks-react docs</title>
+    <meta
+      name="description"
+      content="Interactive docs for the 36 bricks-react components: live previews, playground, props tables, and bricks-css theming."
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+    <!-- bricks-css: tokens, base reset, all four skins, and every component stylesheet.
+         Copied into _site/bricks-css/ from the sibling ../bricks-css checkout at build time. -->
+    <link rel="stylesheet" href="../bricks-css/tokens/tokens.css" />
+    <link rel="stylesheet" href="../bricks-css/base/base.css" />
+    <link rel="stylesheet" href="../bricks-css/themes/bricks.css" />
+    <link rel="stylesheet" href="../bricks-css/themes/shadcn.css" />
+    <link rel="stylesheet" href="../bricks-css/themes/material.css" />
+    <link rel="stylesheet" href="../bricks-css/themes/bootstrap.css" />
+    <link rel="stylesheet" href="../bricks-css/components/accordion.css" />
+    <link rel="stylesheet" href="../bricks-css/components/avatar.css" />
+    <link rel="stylesheet" href="../bricks-css/components/badge.css" />
+    <link rel="stylesheet" href="../bricks-css/components/breadcrumb.css" />
+    <link rel="stylesheet" href="../bricks-css/components/button.css" />
+    <link rel="stylesheet" href="../bricks-css/components/checkbox.css" />
+    <link rel="stylesheet" href="../bricks-css/components/description-list.css" />
+    <link rel="stylesheet" href="../bricks-css/components/dialog.css" />
+    <link rel="stylesheet" href="../bricks-css/components/divider.css" />
+    <link rel="stylesheet" href="../bricks-css/components/drawer.css" />
+    <link rel="stylesheet" href="../bricks-css/components/dropdown-menu.css" />
+    <link rel="stylesheet" href="../bricks-css/components/empty-state.css" />
+    <link rel="stylesheet" href="../bricks-css/components/field.css" />
+    <link rel="stylesheet" href="../bricks-css/components/icon-button.css" />
+    <link rel="stylesheet" href="../bricks-css/components/input.css" />
+    <link rel="stylesheet" href="../bricks-css/components/kbd.css" />
+    <link rel="stylesheet" href="../bricks-css/components/list.css" />
+    <link rel="stylesheet" href="../bricks-css/components/notice.css" />
+    <link rel="stylesheet" href="../bricks-css/components/page-intro.css" />
+    <link rel="stylesheet" href="../bricks-css/components/pagination.css" />
+    <link rel="stylesheet" href="../bricks-css/components/panel.css" />
+    <link rel="stylesheet" href="../bricks-css/components/popover.css" />
+    <link rel="stylesheet" href="../bricks-css/components/progress.css" />
+    <link rel="stylesheet" href="../bricks-css/components/radio.css" />
+    <link rel="stylesheet" href="../bricks-css/components/section-heading.css" />
+    <link rel="stylesheet" href="../bricks-css/components/select.css" />
+    <link rel="stylesheet" href="../bricks-css/components/skeleton.css" />
+    <link rel="stylesheet" href="../bricks-css/components/skip-link.css" />
+    <link rel="stylesheet" href="../bricks-css/components/spinner.css" />
+    <link rel="stylesheet" href="../bricks-css/components/switch.css" />
+    <link rel="stylesheet" href="../bricks-css/components/table.css" />
+    <link rel="stylesheet" href="../bricks-css/components/tabs.css" />
+    <link rel="stylesheet" href="../bricks-css/components/text-link.css" />
+    <link rel="stylesheet" href="../bricks-css/components/textarea.css" />
+    <link rel="stylesheet" href="../bricks-css/components/toast.css" />
+    <link rel="stylesheet" href="../bricks-css/components/tooltip.css" />
+    <link rel="stylesheet" href="../site.css" />
+    <script>
+      // Apply persisted skin/theme before first paint to avoid a flash.
+      // main.tsx owns the switchers afterwards.
+      try {
+        var skin = localStorage.getItem("bb-docs-skin");
+        if (skin) document.documentElement.setAttribute("data-bb-skin", skin);
+        var theme = localStorage.getItem("bb-docs-theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-bb-theme", theme);
+        }
+      } catch (error) {
+        /* storage unavailable: keep defaults */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="site-skip-link" href="#docs-main">Skip to content</a>
+
+    <header class="topbar">
+      <button class="topbar__menu" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      <a class="topbar__brand" href="../">
+        <img src="../assets/logo.svg" alt="" width="24" height="24" />
+        <span>bricks-react</span>
+      </a>
+      <span class="topbar__crumb" aria-hidden="true"><span>/</span><span class="topbar__crumb-current" id="topbar-crumb">Button</span></span>
+      <span class="topbar__spacer"></span>
+      <div class="topbar__controls">
+        <label class="site-visually-hidden" for="skin-select">Skin</label>
+        <select class="topbar__select" id="skin-select" title="Skin (data-bb-skin)">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+        <button class="topbar__button" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle light/dark (data-bb-theme)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          <span id="theme-toggle-label">Light</span>
+        </button>
+        <nav class="topbar__sites" aria-label="Sibling sites">
+          <a class="topbar__button" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+          <a class="topbar__button" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        </nav>
+        <a class="topbar__button" href="https://github.com/brickbay/bricks-react" aria-label="bricks-react on GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="shell" id="docs-shell">
+      <aside class="sidebar" id="docs-sidebar" aria-label="Docs navigation">
+        <label class="site-visually-hidden" for="sidebar-search">Filter components</label>
+        <input
+          class="sidebar__search"
+          id="sidebar-search"
+          type="search"
+          placeholder="Search components…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <nav id="sidebar-nav" aria-label="Components and guides">
+          <!-- rendered by app.js -->
+        </nav>
+      </aside>
+      <main class="docs-main" id="docs-main" tabindex="-1">
+        <div id="docs-root">
+          <noscript>
+            <p>bricks-react docs need JavaScript enabled. Every component also ships a README under packages/&lt;brick&gt;/.</p>
+          </noscript>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="../assets/app.js"></script>
+  </body>
+</html>

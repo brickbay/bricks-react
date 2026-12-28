@@ -156,11 +156,12 @@ picking a skin restyles all of the components at once.
 
 ```bash
 npm install       # link @brickbay/bricks-js-* from ../bricks-js/packages (local dev)
-npm run typecheck # tsc --noEmit
+npm run typecheck # tsc --noEmit (root + site/tsconfig.json for site/src)
 npm run build     # compile dist/ (ESM + d.ts) via tsconfig.build.json
 npm run build:test# compile TSX tests to .test-build (tsc -p tsconfig.test.json)
-npm test          # build:test + node --test .test-build
+npm test          # build:test + node --test .test-build (includes the site build test)
 npm run check     # typecheck + test + build
+npm run build:site# bundle the GitHub Pages docs site into _site/
 ```
 
 `tsconfig.json` typechecks with `strict`, `noUncheckedIndexedAccess`, `jsx: react-jsx`,
@@ -169,6 +170,43 @@ npm run check     # typecheck + test + build
 `rewriteRelativeImportExtensions` so Node can run the compiled test files. Every test
 file imports `../tests/dom.ts` first, which sets up jsdom globals (including a minimal
 `<dialog>` `showModal()`/`close()` polyfill) and `IS_REACT_ACT_ENVIRONMENT`.
+
+## Site
+
+The docs site lives at <https://brickbay.github.io/bricks-react/> and is built from
+`site/` into `_site/` (gitignored):
+
+```bash
+npm run build:site          # node scripts/build-site.mjs -> _site/
+node scripts/build-site.mjs --out /tmp/bricks-react-site   # custom output dir
+make site-build             # same as npm run build:site
+make site-serve             # build, then python3 -m http.server 8080 --directory _site
+```
+
+The build needs two sibling checkouts next to this repo (same layout as the CI and
+Pages workflows): `../bricks-js` for the `file:` dev dependencies used by the hooks, and
+`../bricks-css` for the tokens, base reset, four themes, 36 component stylesheets, and
+icons that the docs pages load from `../bricks-css/...` (copied to `_site/bricks-css/`).
+The build script fails with a clear message when `../bricks-css` is missing.
+
+`scripts/build-site.mjs` bundles `site/src/main.tsx` with esbuild (React/ReactDOM from
+`node_modules`, the real components from `packages/<brick>/index.ts`, and hooks from
+`hooks/index.ts`) into `_site/assets/app.js`, copies `site/static/` (landing page, docs
+shell, `site.css`) and `assets/logo.svg`.
+
+- `site/static/index.html` — landing page (install snippet, feature chips, links to the
+  bricks-css/bricks-html sites and GitHub).
+- `site/static/docs/index.html` — shadcn-style docs shell: top bar (skin switcher
+  `data-bb-skin`, light/dark toggle `data-bb-theme` persisted in `localStorage`, sibling
+  site and GitHub links), searchable sidebar, and the React mount points.
+- `site/src/` — the docs app: hash router (`#/components/<brick>`, `#/getting-started`,
+  `#/theming`; default `button`), sidebar, playground (live preview + controls + generated
+  JSX + copyable code block + props table), and per-family demo metadata for all 36
+  components in `site/src/demos/`.
+
+`.github/workflows/pages.yml` builds and deploys `_site/` on pushes to `main` (checking
+out `bricks-js` and `bricks-css` as siblings), and `tests/site.test.ts` verifies the build
+output, demo metadata coverage, and that `site/static/` has no external asset URLs.
 
 ## Publishing
 
@@ -195,8 +233,10 @@ index.ts            barrel export for the package root
 packages/<brick>/   one copy-in brick per component
 hooks/              React hooks over bricks-js controllers
 icons/              shared inline SVG icon helper (not a brick)
-scripts             (build via tsconfig.build.json -> dist/)
+scripts/            build-site.mjs (GitHub Pages docs build -> _site/)
+site/               docs site source (src/ app, static/ HTML + CSS) -> _site/
 tests/dom.ts        jsdom test environment
+tests/site.test.ts  docs site build + metadata tests
 .changeset/         Changesets config and pending release notes
 registry/index.json catalog (catalog_version 1, 36 entries)
 assets/             logos and badges

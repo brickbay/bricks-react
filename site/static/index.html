@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bricks-react — React components for Brickbay</title>
+    <meta
+      name="description"
+      content="36 native React components with the Brickbay .bb-* markup, ARIA, and bricks-css theming, wired to hooks over the dependency-free bricks-js behavior bricks."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="stylesheet" href="bricks-css/tokens/tokens.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="site-skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="topbar__brand" href="./">
+        <img src="assets/logo.svg" alt="" width="24" height="24" />
+        <span>bricks-react</span>
+      </a>
+      <span class="topbar__spacer"></span>
+      <nav class="topbar__sites" aria-label="Sites">
+        <a class="topbar__button" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+        <a class="topbar__button" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="topbar__button" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      </nav>
+      <a class="topbar__button" href="https://github.com/brickbay/bricks-react">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+        <span>GitHub</span>
+      </a>
+    </header>
+
+    <main id="main" class="landing">
+      <section class="hero">
+        <p class="hero__brand">
+          <img src="assets/logo.svg" alt="" width="32" height="32" />
+          Brickbay · bricks-react
+        </p>
+        <h1 class="hero__title">React components with <em>Brickbay</em> bones.</h1>
+        <p class="hero__lead">
+          36 native React components that render the same <code>.bb-*</code> classes, ids, roles,
+          and ARIA attributes as the bricks-html bricks, with behavior delegated to 11 hooks over
+          the dependency-free bricks-js controllers. Styling comes from bricks-css: four skins,
+          light and dark, one token set.
+        </p>
+
+        <div class="hero__install">
+          <code id="install-cmd">npm install @brickbay/bricks-react</code>
+          <button
+            class="code__copy"
+            type="button"
+            data-copy-target="install-cmd"
+            aria-label="Copy install command"
+          >
+            Copy
+          </button>
+        </div>
+
+        <div class="hero__actions">
+          <a class="hero__cta hero__cta--primary" href="docs/index.html#/getting-started">Get started</a>
+          <a class="hero__cta" href="docs/index.html#/components/button">Browse components</a>
+          <a class="hero__cta" href="docs/index.html#/theming">Theming</a>
+        </div>
+
+        <ul class="chips" aria-label="Highlights">
+          <li class="chip"><strong>36</strong> components</li>
+          <li class="chip"><strong>11</strong> hooks over bricks-js</li>
+          <li class="chip"><strong>4</strong> bricks-css skins</li>
+          <li class="chip"><strong>light + dark</strong> via <code>data-bb-theme</code></li>
+          <li class="chip"><strong>native</strong> React, not wrapper libraries</li>
+          <li class="chip"><strong>typed</strong> props + exported constants</li>
+          <li class="chip"><strong>copy-in</strong> source, no runtime deps</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="explore-title">
+        <h2 id="explore-title" class="site-visually-hidden">Explore</h2>
+        <div class="landing-cards">
+          <a class="landing-card" href="docs/index.html#/components/button">
+            <h2>Component docs</h2>
+            <p>
+              Live previews of all 36 real components, a playground that rewrites the JSX snippet
+              as you change props, and props tables checked against each <code>Props</code> type.
+            </p>
+            <span class="landing-card__link">Open the playground →</span>
+          </a>
+          <a class="landing-card" href="docs/index.html#/theming">
+            <h2>Theming</h2>
+            <p>
+              Switch between the bricks, shadcn, material, and bootstrap skins and toggle light or
+              dark. Everything is driven by bricks-css tokens.
+            </p>
+            <span class="landing-card__link">See skins →</span>
+          </a>
+          <a class="landing-card" href="https://brickbay.github.io/bricks-css/">
+            <h2>bricks-css</h2>
+            <p>
+              The shared CSS foundation: semantic tokens, the <code>.bb-base</code> reset, four
+              skins, 36 component stylesheets, and 18 icons.
+            </p>
+            <span class="landing-card__link">brickbay.github.io/bricks-css →</span>
+          </a>
+          <a class="landing-card" href="https://brickbay.github.io/bricks-html/">
+            <h2>bricks-html</h2>
+            <p>
+              The canonical HTML oracle: the same 36 bricks as pure HTML render functions with the
+              markup and ARIA that bricks-react mirrors 1:1.
+            </p>
+            <span class="landing-card__link">brickbay.github.io/bricks-html →</span>
+          </a>
+          <a class="landing-card" href="https://github.com/brickbay/bricks-js">
+            <h2>bricks-js</h2>
+            <p>
+              Dependency-free behavior controllers — tabs, accordion, menu, overlay, focus trap,
+              shortcuts, store, theme — that the React hooks delegate to.
+            </p>
+            <span class="landing-card__link">github.com/brickbay/bricks-js →</span>
+          </a>
+          <a class="landing-card" href="https://github.com/brickbay/bricks-react">
+            <h2>Source &amp; releases</h2>
+            <p>
+              MIT-style copy-in source under <code>packages/&lt;brick&gt;/</code> and
+              <code>hooks/</code>, published to npm as <code>@brickbay/bricks-react</code>.
+            </p>
+            <span class="landing-card__link">github.com/brickbay/bricks-react →</span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="landing__foot">
+        Brickbay docs sites: <a href="https://brickbay.github.io/bricks-css/">bricks-css</a> ·
+        <a href="https://brickbay.github.io/bricks-html/">bricks-html</a> ·
+        <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>. Everything on this
+        page is served locally — no external fonts, CDNs, or analytics.
+      </footer>
+    </main>
+
+    <script>
+      // Copy buttons on the landing page (docs app has its own copy handling).
+      document.addEventListener("click", function (event) {
+        var button = event.target instanceof Element ? event.target.closest("[data-copy-target]") : null;
+        if (!button) return;
+        var target = document.getElementById(button.getAttribute("data-copy-target"));
+        if (!target || !navigator.clipboard) return;
+        navigator.clipboard.writeText(target.textContent.trim()).then(function () {
+          var previous = button.textContent;
+          button.textContent = "Copied";
+          button.setAttribute("data-copied", "true");
+          setTimeout(function () {
+            button.textContent = previous;
+            button.removeAttribute("data-copied");
+          }, 1400);
+        });
+      });
+    </script>
+  </body>
+</html>
